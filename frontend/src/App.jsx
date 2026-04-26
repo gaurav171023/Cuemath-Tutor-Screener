@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import "./App.css";
 import { useVocalAnalysis } from "./useVocalAnalysis";
 
-const BACKEND = "http://localhost:5000";
+const BACKEND = "https://cuemath-tutor-screener-backend.onrender.com";
 
 const speak = (text, onEnd) => {
   window.speechSynthesis.cancel();
