@@ -208,7 +208,7 @@ app.post("/start", async (req, res) => {
     const personalizedPrompt = SYSTEM_PROMPT + `\n\nThe candidate's name is ${candidateName}. Greet them warmly by name at the start of the interview (e.g., "Hi ${candidateName}, thanks for taking the time..."). Use their name occasionally throughout the interview to make it feel personal and welcoming.`;
 
     const response = await groq.chat.completions.create({
-      model: "llama-3.1-8b-instant",
+      model: "openai/gpt-oss-20b",
       messages: [
         { role: "system", content: personalizedPrompt },
         { role: "user", content: "Begin the interview. Greet the candidate warmly by name and ask your first question." },
@@ -265,7 +265,7 @@ app.post("/chat", async (req, res) => {
     ];
 
     const response = await groq.chat.completions.create({
-      model: "llama-3.1-8b-instant",
+      model: "openai/gpt-oss-20b",
       messages: groqMessages,
       temperature,
       max_tokens: maxTokens,
